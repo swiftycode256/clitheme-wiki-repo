@@ -20,7 +20,7 @@ Some definitions support using multi-line content blocks to define its contents.
 
 ## How indents and edge spaces are processed
 
-The common length of indents of all lines in a content block are deducted from each line (tab characters equal 8 spaces). This mean that only the difference of indents between lines are kept. If you want to add common indents for all lines, you can [specify](Available%20options.md) the `leadtabs:<n>` or `leadindents:<n>` options; the former adds `<n>` tab characters, while the latter adds `<n>` spaces as indents.
+The common length of indents of all lines in a content block are deducted from each line (tab characters equal 8 spaces). This means that only the difference of indents between lines are kept. If you want to add common indents for all lines, you can [specify](Available%20options.md) the `leadtabindents:<n>` or `leadspaces:<n>` options; the former adds `<n>` tab characters, while the latter adds `<n>` spaces as indents.
 
 Trailing spaces in the content block are ignored. To add trailing spaces, [enable](Available%20options.md) the `linebounds` option and place line boundaries in a line, such as `|line content    |`.
 
@@ -44,7 +44,7 @@ Trailing spaces in the content block are ignored. To add trailing spaces, [enabl
             Text 1
             Text 2
                 Text 3
-        [/default] leadtabs:1
+        [/default] leadtabindents:1
     [/entry]
     [entry] entry3
         [default]

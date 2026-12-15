@@ -95,7 +95,7 @@ Set default arguments for `FetchDescriptor` in the current file.
 
 ---
 
-The following global variables can also be modified to set default values, which apply to **all files in the current module** and is used when no default value is set using the above functions.
+The following global variables can also be modified to set default values, which apply to **all files in the current module** and are used when no default value is set using the above functions.
 
 `frontend.` `global_domain`/`global_appname`/`global_subsections`/`global_debugmode`/`global_lang`/`global_disablelang`
 

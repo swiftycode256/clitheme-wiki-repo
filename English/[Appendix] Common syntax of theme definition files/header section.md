@@ -1,6 +1,6 @@
 # The `header` section
 
-In every theme definition file, it is required that some basic information are defined in the `header` section for the `clitheme show-info` command.
+In every theme definition file, it is required that some basic information is defined in the `header` section for the `clitheme show-info` command.
 
 ```plaintext
 {header}

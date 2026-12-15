@@ -47,7 +47,7 @@ Theme applied successfully
 
 ## `update-theme` - Re-apply previously specified files
 
-The `update-theme` command re-applies files previously specified in the previous `apply-theme` command. If `--overlay` was previously used, all filenames used in the current theme data is used.
+The `update-theme` command re-applies files previously specified in the previous `apply-theme` command. If `--overlay` was previously used, all filenames used in the current theme data are used.
 
 You must ensure that the previously used theme definition files are not deleted or moved, or the operation will fail.
 
@@ -175,7 +175,7 @@ The templates can be found here:
 
 ## Domain and app names
 
-The [path names](./String%20entries%20and%20frontend%20API/Developer%20docs/1.%20Path%20names%20and%20data%20structure.md) of string entries used by `clitheme` follows this format:
+The [path names](./String%20entries%20and%20frontend%20API/Developer%20docs/1.%20Path%20names%20and%20data%20structure.md) of string entries used by `clitheme` follow this format:
 
 - Domain name: `swiftycode`
 - App name: `clitheme`

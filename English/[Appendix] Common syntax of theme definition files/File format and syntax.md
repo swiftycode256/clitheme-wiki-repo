@@ -21,7 +21,7 @@ All definition files contain the `header` section (`{header}`), which defines ba
 
 ## Comments
 
-Comments allow you add additional information to the file, such as explaining definitions. They start with `#` and are not processed and read.
+Comments allow you to add additional information to the file, such as explaining definitions. They start with `#` and are not processed and read.
 
 ```plaintext
 # this is a comment

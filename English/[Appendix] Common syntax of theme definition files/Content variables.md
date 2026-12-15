@@ -4,7 +4,7 @@ You can use **content variables** in a theme definition file, making repeated co
 
 ## Defining variables
 
-To define a content variable, use the `setvar[<Name>]: <Content>` syntax. You can also specify multiple space-separated variables names, like `setvar[var1 var2]:`.
+To define a content variable, use the `setvar[<Name>]: <Content>` syntax. You can also specify multiple space-separated variable names, like `setvar[var1 var2]:`.
 
 ```plaintext
 {substrules}
@@ -19,11 +19,11 @@ setvar[var3]: Third variable!
 ```
 
 > [!NOTE]
-> Variable contents cannot contain any of the characters in `(){}[]` and cannot be `ESC` (conflicts with the `substesc` feature)
+> Variable names cannot contain any of the characters in `(){}[]` and cannot be `ESC` (conflicts with the `substesc` feature)
 
 ### Variables in global or section scope
 
-Variables defined outside of a section is in the global scope. **Variables defined inside a section is valid for the current section only, including modifications to global variables.** After terminating the section, current variable definitions will revert to what's defined in the global scope.
+Variables defined outside of a section are in the global scope. **Variables defined inside a section are valid for the current section only, including modifications to global variables.** After terminating the section, current variable definitions will revert to what's defined in the global scope.
 
 ## Using content variables
 
@@ -77,7 +77,7 @@ setvar[place2]: version:
 
 > [!NOTE]
 > - Variable names cannot contain spaces like `{{var }}` and `{{this and }}` as they will not be processed
-> - `{{ESC}}` and character substitution expressions **will not be processed when defining the variable** and is only processed when using them in supported content
+> - `{{ESC}}` and character substitution expressions **will not be processed when defining the variable** and are only processed when using them in supported content
 
 ## Using content variables when defining another variable
 

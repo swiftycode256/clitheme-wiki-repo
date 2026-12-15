@@ -4,9 +4,9 @@ This article details what options can be set in theme definition files and how t
 
 ## How to set options
 
-You can use `(set_options) <Options>` to set options globally. You can specify multiple space-separated options, such as `(set_options) substesc substvar leadtabs:1`. Afterwards, these options will be applied on future definitions.
+You can use `(set_options) <Options>` to set options globally. You can specify multiple space-separated options, such as `(set_options) substesc substvar leadtabindents:1`. Afterwards, these options will be applied on future definitions.
 
-You can also set options for individual blocks by adding them after their end phrase. For example: `[/subst_regex] endmatchhere` or `[/default] substesc substvar leadtabs:1`
+You can also set options for individual blocks by adding them after their end phrase. For example: `[/subst_regex] endmatchhere` or `[/default] substesc substvar leadtabindents:1`
 
 To set options for single-line definitions, use line boundaries (enable the `linebounds` option) and add them at the end of the content, such as `default: |Content {{var}}| substvar`.
 
@@ -34,7 +34,7 @@ To set options for single-line definitions, use line boundaries (enable the `lin
 
 ### Options set globally and in sections
 
-Options are set globally when `(set_options)` are used outside of any section. Options set in a section are only valid for the current section only. After ending the section, the option settings are reverted to the globally defined options.
+Options are set globally when `(set_options)` are used outside of any section. Options set in a section are only valid for the current section. After ending the section, the option settings are reverted to the globally defined options.
 
 ## List of options
 
@@ -55,7 +55,7 @@ The following options are applicable to multi-line content blocks except list co
         Text 1
         Text 2
             Text 3
-    [/default] leadtabs:1
+    [/default] leadtabindents:1
 [/entry]
 ```
 
@@ -115,15 +115,15 @@ The following options are applicable to `[subst_string]` and `[subst_regex]` blo
 - `nlmatchcurpos`: For substitution rules with multi-line match patterns, the newlines in its content will also match cursor position sequences (e.g. `ESC` `[` `5;1H`)
     - It does not apply to regex expressions like `\n` and character substitutions like `{{[x0a]}}`
     - **The replacement content will still use newlines.** Therefore, ensure that the sequence is only used for newlines instead of moving to other positions.
-- `endmatchhere`: If the substitution rules matches the output, remaining substitution rules in current file will not be matched in the affected lines
+- `endmatchhere`: If the substitution rule matches the output, remaining substitution rules in current file will not be matched in the affected lines
     - Use `noendmatchhere` to unset
-- `foregroundonly` (**Only effective on Unix systems**): Apply substitution rules only the process is in foreground state. When most shells are running other commands, it exits the foreground state. This option can prevent accidental matches when running shells through `clitheme-exec`.
+- `foregroundonly` (**Only effective on Unix systems**): Apply substitution rules only when the process is in foreground state. When most shells are running other commands, it exits the foreground state. This option can prevent accidental matches when running shells through `clitheme-exec`.
     - Use `noforegroundonly` to unset
     - See when the process changes its foreground state by running it with `clitheme-exec --foreground-stat`
     - You can also specify this option in a command filter (such as `[/filter_cmds] foregroundonly`) for applying it to its substitution rules. When the command filter is unset or changed, the option will revert to what's set before it, **even if it is changed mid-way**.
 
 > [!NOTE]
-> - Most shells doesn't change their foreground status when executing builtin commands
+> - Most shells don't change their foreground status when executing builtin commands
 > - Some shells such as `bash`, `zsh`, and `csh` change their foreground status when outputting command execution errors such as `command not found` and `permission denied`:
 > 
 > ```plaintext
@@ -140,9 +140,9 @@ The following options are applicable to `[subst_string]` and `[subst_regex]` blo
 The following options are applicable to `<filter_cmd>` and `[filter_cmds]`.
 
 - `strictcmdmatch`: The target command must start with the command filter
-    - For example, the target command `command --get thing` matches the filter `command --get thing --another`, but not `command --another thing --get`
+    - For example, the filter `command --get thing` matches the target command `command --get thing --another`, but not `command --another thing --get`
 - `exactcmdmatch`: The target command must exactly equal the command filter
-- `smartcmdmatch`：Split command options starting with one `-` into individual options (e.g. process `-rfc` as `-r -f -c`)
+- `smartcmdmatch`: Split command options starting with one `-` into individual options (e.g. process `-rfc` as `-r -f -c`)
     - For example, the target command `rm -rf folder` matches the filter `rm -r` and `rm -f`, and the target command `rm -r -f folder` matches the filter `rm -rf`
     - Options starting with multiple dashes (`--`) are not processed
 - `normalcmdmatch`: **Default options used for resetting**; the target command must include all phrases in the command filter

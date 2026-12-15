@@ -163,11 +163,11 @@ CLItheme 版本：2.1
 
 ## 使用源代码内的本地化文件
 
-为了让CLItheme的命令行工具的提示信息适配中文，本项目使用了主题定义文件来实现这个功能。请在仓库源代码中找到这些文件，并且作为模版使用。如需自定义这些提示信息，请在这些模版上添加修改。之后，使用`clitheme apply-theme`应用主题。
+为了让CLItheme的命令行工具的提示信息适配中文，本项目使用了主题定义文件来实现这个功能。请在仓库源代码中找到这些文件，并且作为模板使用。如需自定义这些提示信息，请在这些模板上添加修改。之后，使用`clitheme apply-theme`应用主题。
 
 请保留字符串中带有花括号的词汇，比如`{content}`，否则自定义字符串将不会生效。
 
-这些模版可以在以下地址中找到：
+这些模板可以在以下地址中找到：
 
 - https://gitee.com/swiftycode/clitheme/tree/latest-STABLE/src/clitheme/strings
 - https://github.com/swiftycode256/clitheme/tree/latest-STABLE/src/clitheme/strings

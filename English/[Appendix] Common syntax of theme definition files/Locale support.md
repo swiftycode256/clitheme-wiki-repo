@@ -1,13 +1,13 @@
 # Locale support
 
-One of the design principles of CLItheme is locale support. It can automatically detect the current system locale and use the appropriate version of string entries and substitution rules. You can add different language version for a string entry or substitution rule.
+One of the design principles of CLItheme is locale support. It can automatically detect the current system locale and use the appropriate version of string entries and substitution rules. You can add different language versions for a string entry or substitution rule.
 
 ## Locale name format
 
 Locale names must be in the form of Linux system locales, such as `zh_CN` and `en_US`. It is composed of two-letter lowercase language name and uppercase region name, separated by an underline.
 
 > [!NOTE]
-> Sometimes, the locale name includes an encoding, such a `zh_CN.UTF-8`. **Do not include this suffix** as it might cause locale detection to not work properly.
+> Sometimes, the locale name includes an encoding, such as `zh_CN.UTF-8`. **Do not include this suffix** as it might cause locale detection to not work properly.
 
 On Linux and macOS systems, you can use the `locale` terminal command to view the current system locale. Refer to `LANG` and `LANGUAGE` environment variables in the output.
 
@@ -43,7 +43,7 @@ LCID             Name             DisplayName
 
 One core design principle of CLItheme is locale support, so the contents of a string entry or substitution rule are defined in different locale entries, which has the syntax `locale[<Locales>]: <Content>` for single-line and `[locale] <Locales>` for multi-line. For a string entry or substitution rule, applications or `clitheme-exec` will retrieve content from the relevant locale entry based on the current system locale.
 
-It is recommended to add the `default` locale entry (or use `default: <Content>` syntax). If other locale entries in the string entry or substitution rule does not support the current system locale, the `default` entry will be used. If the `default` entry is not defined, the string entry or substitution rule will only be used if other locale entries support the current system locale.
+It is recommended to add the `default` locale entry (or use `default: <Content>` syntax). If other locale entries in the string entry or substitution rule do not support the current system locale, the `default` entry will be used. If the `default` entry is not defined, the string entry or substitution rule will only be used if other locale entries support the current system locale.
 
 If you don't need to add multi-language support, only defining the `default` locale entry is sufficient.
 
@@ -110,6 +110,6 @@ The following environment variables are read to determine the list of system loc
 - `LC_ALL`
 - `LANG`
 
-This order corresponds to the mechianism used by GNU gettext. See [this article](https://www.gnu.org/software/gettext/manual/gettext.html#Locale-Environment-Variables) for more details.
+This order corresponds to the mechanism used by GNU gettext. See [this article](https://www.gnu.org/software/gettext/manual/gettext.html#Locale-Environment-Variables) for more details.
 
 Furthermore, the value of `GetSystemDefaultLocaleName` API call will be queried on Windows systems, which corresponds to the output of `Get-WinSystemLocale` PowerShell command. The original locale name and the name converted to underlines (e.g. `en-US` to `en_US`) will be added to the end of the list.

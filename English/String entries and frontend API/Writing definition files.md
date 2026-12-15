@@ -26,7 +26,7 @@ Locale names must be in the Linux system locale format, such as `zh_CN` and `en_
 
 You can specify multiple locales at the same time, such as `locale[en_US default]:`.
 
-It is recommended to add the `default` locale entry (or use `default: <Content>` syntax). If other locale entries in the string entry does not support the current system locale, the `default` entry will be used. If the `default` entry is not defined, the string entry will only be used if other locale entries support the current system locale.
+It is recommended to add the `default` locale entry (or use `default: <Content>` syntax). If other locale entries in the string entry do not support the current system locale, the `default` entry will be used. If the `default` entry is not defined, the string entry will only be used if other locale entries support the current system locale.
 
 If you don't need to add multi-language support to applications, only defining the `default` locale entry is sufficient.
 
@@ -137,7 +137,7 @@ When the content of multiple string entries are the same, you can specify multip
 
 ## Things to note when writing string entries
 
-If the string entries doesn't work properly in applications, try the following:
+If the string entries don't work properly in applications, try the following:
 
 - Keep all phrases used for functions like `scanf` and `format`, such as `%s` and `{0}`
 - Avoid using expressions like `\n` or `\r` as they will not be automatically converted
